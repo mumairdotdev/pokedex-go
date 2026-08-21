@@ -7,10 +7,14 @@ import (
 	"strings"
 )
 
+type config struct {
+	commands map[string]cliCommand
+}
+
 type cliCommand struct {
 	name        string
 	description string
-	callback    func() error
+	callback    func(*config) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -33,7 +37,7 @@ func cleanInput(text string) []string {
 	return strings.Fields(text)
 }
 
-func startRepl() {
+func startRepl(cfg *config) {
 	reader := bufio.NewScanner(os.Stdin)
 	for {
 		fmt.Print("Pokedex > ")
@@ -51,12 +55,12 @@ func startRepl() {
 
 		commandNmae := words[0]
 
-		cmd, exists := getCommands()[commandNmae]
+		cmd, exists := cfg.commands[commandNmae]
 		if !exists {
 			fmt.Println("Unknown command. Type 'help' for a list of available commands.")
 			continue
 		}
-		err := cmd.callback()
+		err := cmd.callback(cfg)
 		if err != nil {
 			fmt.Printf("Error occurred: %v\n", err)
 		}
