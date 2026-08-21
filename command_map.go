@@ -1,0 +1,40 @@
+package main
+
+import (
+	"fmt"
+	"errors"
+)
+
+func commandMapf(cfg *config) error {
+	locationAreas, err := cfg.pokeapiClient.ListLocations(cfg.nextLocationsURL)
+	if err != nil {
+		return err
+	}
+
+	cfg.nextLocationsURL = locationAreas.Next
+	cfg.previousLocationsURL = locationAreas.Previous
+
+	for _, area := range locationAreas.Results {
+		fmt.Println(area.Name)
+	}
+	return nil
+}
+
+func commandMapb(cfg *config) error {
+	if cfg.previousLocationsURL == nil {
+		return errors.New("you're on the first page")
+	}
+
+	locationAreas, err := cfg.pokeapiClient.ListLocations(cfg.previousLocationsURL)
+	if err != nil {
+		return err
+	}
+
+	cfg.nextLocationsURL = locationAreas.Next
+	cfg.previousLocationsURL = locationAreas.Previous
+
+	for _, area := range locationAreas.Results {
+		fmt.Println(area.Name)
+	}
+	return nil
+}
