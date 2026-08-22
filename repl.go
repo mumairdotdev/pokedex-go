@@ -5,13 +5,15 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
 	"github.com/mumairdotdev/pokedexcli-go/internal/pokeapi"
 )
 
 type config struct {
-	commands map[string]cliCommand
-	pokeapiClient pokeapi.Client
-	nextLocationsURL *string
+	commands             map[string]cliCommand
+	pokeapiClient        pokeapi.Client
+	pokedex              map[string]pokeapi.Pokemon
+	nextLocationsURL     *string
 	previousLocationsURL *string
 }
 
@@ -47,6 +49,11 @@ func getCommands() map[string]cliCommand {
 			name:        "explore <location_name>",
 			description: "Explore a location by name",
 			callback:    commandExplore,
+		},
+		"catch": {
+			name:        "catch <pokemon_name>",
+			description: "Catch a Pokemon",
+			callback:    commandCatch,
 		},
 	}
 }

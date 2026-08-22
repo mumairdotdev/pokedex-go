@@ -2,14 +2,16 @@ package main
 
 import (
 	"time"
+
 	"github.com/mumairdotdev/pokedexcli-go/internal/pokeapi"
 )
 
 func main() {
 	pokeClient := pokeapi.NewClient(5*time.Second, time.Minute*5)
 	cfg := &config{
-		commands: getCommands(),
+		commands:      getCommands(),
 		pokeapiClient: pokeClient,
+		pokedex:       make(map[string]pokeapi.Pokemon),
 	}
 	startRepl(cfg)
 }
