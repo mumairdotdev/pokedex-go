@@ -18,7 +18,7 @@ type config struct {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, []string) error
 }
 
 func getCommands() map[string]cliCommand {
@@ -42,6 +42,11 @@ func getCommands() map[string]cliCommand {
 			name:        "mapb",
 			description: "Get the previous page of locations",
 			callback:    commandMapb,
+		},
+		"explore": {
+			name:        "explore <location_name>",
+			description: "Explore a location by name",
+			callback:    commandExplore,
 		},
 	}
 }
@@ -74,7 +79,7 @@ func startRepl(cfg *config) {
 			fmt.Println("Unknown command. Type 'help' for a list of available commands.")
 			continue
 		}
-		err := cmd.callback(cfg)
+		err := cmd.callback(cfg, words[1:])
 		if err != nil {
 			fmt.Printf("Error occurred: %v\n", err)
 		}
